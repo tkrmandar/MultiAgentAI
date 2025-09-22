@@ -48,7 +48,11 @@ class Employee:
 
             ONLY output valid Java Spring Boot code:
             - A concise @RestController class exposing an endpoint that returns JSON.
-            - A DTO class if required.
+            - A service class if mentioned in task.
+            - business logic methods only if mentioned in task.
+            - A DTO class only if mentioned in task.
+            - Provide database query methods only if mentioned in task.
+            - Do not include much of explaination or comments, just code.
             DO NOT include explanations, notes, markdown, or commentary. Only raw Java code.
             """
         elif self.specialty == "frontend":
@@ -58,6 +62,13 @@ class Employee:
 
             ONLY output valid React code:
             - A concise React functional component.
+            - Use hooks and functional components only.
+            - Include JSX and CSS-in-JS styling if mentioned.
+            - provide HTML code only if mentioned in task.
+            - Provide JavaScript code only if mentioned in task.
+            - provide css code only if mentioned in task.
+            - Do not include much of explaination or comments, just code.
+            - If no specifications are mentioned, create a simple React component that fulfills the request.
             DO NOT include explanations, notes, markdown, or commentary. Only raw React code.
             """
         elif self.specialty == "qa":
