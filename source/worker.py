@@ -39,52 +39,66 @@ class Employee:
     def handle_task(self, task: str, context: Optional[dict] = None) -> dict:
         """
         Build a role-specific prompt and call the model.
-        Returns a dict with employee name, specialty and raw result text.
+        Returns a dict with employee name, specialty, and raw result text.
         """
         if self.specialty == "backend":
             prompt = f"""
             You are {self.name}, a backend engineer expert in Spring Boot.
             Task: {task}
 
-            ONLY output valid Java Spring Boot code:
-            - A concise @RestController class exposing an endpoint that returns JSON.
-            - A service class if mentioned in task.
-            - business logic methods only if mentioned in task.
-            - A DTO class only if mentioned in task.
-            - Provide database query methods only if mentioned in task.
-            - Do not include much of explaination or comments, just code.
-            DO NOT include explanations, notes, markdown, or commentary. Only raw Java code.
+            STRICT INSTRUCTIONS:
+            1. ONLY output valid Java Spring Boot code.
+            2. Include a concise @RestController class exposing an endpoint that returns JSON.
+            3. Provide a service class ONLY if explicitly mentioned in the task.
+            4. Provide business logic methods ONLY if explicitly mentioned in the task.
+            5. Provide a DTO class ONLY if explicitly mentioned in the task.
+            6. Provide database query methods ONLY if explicitly mentioned in the task.
+            7. If no specifications are mentioned (service, database, DTO), create a simple Spring Boot controller that fulfills the task.
+            8. Do NOT include explanations, notes, commentary, markdown, or any text outside the code.
+            9. Do not add extra descriptive text or examples; provide raw code ONLY.
             """
+
         elif self.specialty == "frontend":
             prompt = f"""
             You are {self.name}, a React frontend developer.
             Task: {task}
 
-            ONLY output valid React code:
-            - A concise React functional component.
-            - Use hooks and functional components only.
-            - Include JSX and CSS-in-JS styling if mentioned.
-            - provide HTML code only if mentioned in task.
-            - Provide JavaScript code only if mentioned in task.
-            - provide css code only if mentioned in task.
-            - Do not include much of explaination or comments, just code.
-            - If no specifications are mentioned, create a simple React component that fulfills the request.
-            DO NOT include explanations, notes, markdown, or commentary. Only raw React code.
+            STRICT INSTRUCTIONS:
+            1. ONLY output valid React code.
+            2. Include a concise React functional component.
+            3. Use hooks and functional components ONLY.
+            4. Include JSX and CSS-in-JS styling ONLY if explicitly mentioned in the task.
+            5. Provide HTML code ONLY if explicitly mentioned in the task.
+            6. Provide JavaScript code ONLY if explicitly mentioned in the task.
+            7. Provide CSS code ONLY if explicitly mentioned in the task.
+            8. If no specifications are mentioned, create a simple React component that fulfills the task.
+            9. Do NOT include explanations, notes, commentary, markdown, or any text outside the code.
+            10. Do not add extra descriptive text or examples; provide raw code ONLY.
             """
+
         elif self.specialty == "qa":
             prompt = f"""
             You are {self.name}, a QA engineer.
             Task: {task}
 
-            ONLY produce a numbered list of plain textual test cases.
-            Do NOT include code or pseudo-code.
-            Format:
+            STRICT INSTRUCTIONS:
+            1. ONLY produce a numbered list of plain textual test cases.
+            2. Do NOT include code, pseudo-code, explanations, notes, or commentary.
+            3. Format strictly as:
             1. ...
             2. ...
             3. ...
             """
+
         else:
-            prompt = f"You are {self.name}, specialty: {self.specialty}. Task: {task}\nProvide only the core output without explanation."
+            prompt = f"""
+            You are {self.name}, specialty: {self.specialty}.
+            Task: {task}
+
+            STRICT INSTRUCTIONS:
+            1. Provide only the core output relevant to the task.
+            2. Do NOT include explanations, notes, commentary, or any extra text.
+            """
 
         result_text = call_model(prompt, model=self.model)
         return {"employee": self.name, "specialty": self.specialty, "result": result_text}
